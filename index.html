@@ -149,7 +149,66 @@
     <span class="badge">25 questões • correção automática</span>
   </div>
 
-  <form id="quiz">
+  
+  <section id="revisao" class="hero">
+    <h2>📚 Modo Revisão — Leia antes do simulado</h2>
+    <p class="subtitle">Faça uma leitura rápida destes highlights. Tente repetir mentalmente as palavras em <strong>negrito</strong>.</p>
+
+    <div class="result-card">
+      <h3>🧫 Membrana plasmática</h3>
+      <p><strong>Função-chave:</strong> controla o que entra e sai da célula — <strong>permeabilidade seletiva</strong>.</p>
+      <p><strong>Estrutura:</strong> principalmente uma <strong>bicamada de fosfolipídios</strong> com proteínas.</p>
+      <p><strong>Modelo:</strong> <strong>mosaico fluido</strong> — lipídios e proteínas apresentam mobilidade.</p>
+      <p><strong>Memorize:</strong> MEMBRANA = <strong>CONTROLE DA FRONTEIRA</strong>.</p>
+    </div>
+
+    <div class="result-card">
+      <h3>🥤 Pinocitose x 🍽️ Fagocitose</h3>
+      <p>As duas são formas de <strong>endocitose</strong>: material entra na célula por vesículas.</p>
+      <p><strong>PINOCITOSE:</strong> entrada de <strong>líquidos e substâncias dissolvidas</strong>. Pense em “PINO = beber”.</p>
+      <p><strong>FAGOCITOSE:</strong> englobamento de <strong>partículas grandes/sólidas</strong>, como bactérias. Pense em “FAGO = comer”.</p>
+      <p>Na fagocitose, a membrana envolve a partícula e forma uma <strong>vesícula</strong>.</p>
+    </div>
+
+    <div class="result-card">
+      <h3>📦 Complexo de Golgi</h3>
+      <p><strong>Função-chave:</strong> <strong>modificar, empacotar e distribuir</strong> substâncias.</p>
+      <p>É formado por <strong>cisternas</strong>, sacos membranosos achatados e empilhados.</p>
+      <p>Participa da <strong>secreção celular</strong> e da formação de <strong>lisossomos</strong>.</p>
+      <p><strong>Memorize:</strong> GOLGI = <strong>CENTRO DE EMPACOTAMENTO E ENTREGA</strong>.</p>
+    </div>
+
+    <div class="result-card">
+      <h3>♻️ Lisossomos</h3>
+      <p>Possuem <strong>enzimas digestivas</strong> e fazem <strong>digestão intracelular</strong>.</p>
+      <p>Podem digerir partículas capturadas por fagocitose.</p>
+      <p><strong>Autofagia:</strong> digestão/reciclagem de partes desgastadas da própria célula.</p>
+      <p><strong>Memorize:</strong> LISOSSOMO = <strong>DIGESTÃO + RECICLAGEM</strong>.</p>
+    </div>
+
+    <div class="result-card">
+      <h3>⚡ Mitocôndrias</h3>
+      <p><strong>Função-chave:</strong> respiração celular e produção de <strong>ATP</strong>.</p>
+      <p><strong>ATP:</strong> principal fonte imediata de energia utilizada pela célula.</p>
+      <p>A membrana interna apresenta dobras chamadas <strong>cristas mitocondriais</strong>.</p>
+      <p>Células que gastam muita energia tendem a possuir <strong>muitas mitocôndrias</strong>.</p>
+      <p><strong>Memorize:</strong> MITOCÔNDRIA = <strong>ENERGIA / ATP</strong>.</p>
+    </div>
+
+    <div class="diagnostico">
+      <strong>⚡ Revisão de 20 segundos:</strong><br><br>
+      Membrana → <strong>controle</strong><br>
+      Pinocitose → <strong>líquidos</strong><br>
+      Fagocitose → <strong>partículas grandes</strong><br>
+      Golgi → <strong>empacota e distribui</strong><br>
+      Lisossomo → <strong>digere</strong><br>
+      Mitocôndria → <strong>ATP/energia</strong>
+    </div>
+
+    <button type="button" onclick="iniciarQuiz()">COMEÇAR SIMULADO</button>
+  </section>
+
+  <form id="quiz" style="display:none">
 
     <div class="q" data-topic="Membrana plasmática">
       <h3>1. A principal função da membrana plasmática é:</h3>
@@ -459,6 +518,11 @@ function textoResposta(name, value){
   return checked.parentElement.textContent.trim();
 }
 
+function iniciarQuiz(){
+  document.getElementById("revisao").style.display="none";
+  document.getElementById("quiz").style.display="block";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 function finalizar(){
   let acertos = 0;
   let naoRespondidas = 0;
