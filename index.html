@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz de Biologia - Citologia</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --primary:#2563eb;
+      --primary-dark:#1d4ed8;
+      --ok:#15803d;
+      --bad:#b91c1c;
+      --warn:#a16207;
+      --border:#dbe3ef;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,#eef4ff,#f8fafc);
+      color:var(--text);
+    }
+    .wrap{max-width:900px;margin:0 auto;padding:18px}
+    .hero{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:24px;
+      box-shadow:0 10px 30px rgba(15,23,42,.06);
+      margin-bottom:18px;
+    }
+    h1{margin:0 0 8px;font-size:28px}
+    .subtitle{color:var(--muted);line-height:1.5;margin:0}
+    .badge{
+      display:inline-block;
+      margin-top:14px;
+      background:#e0ecff;
+      color:#1e40af;
+      border-radius:999px;
+      padding:7px 12px;
+      font-weight:700;
+      font-size:13px;
+    }
+    .q{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:20px;
+      margin:14px 0;
+      box-shadow:0 6px 18px rgba(15,23,42,.04);
+    }
+    .q h3{margin:0 0 12px;font-size:18px;line-height:1.4}
+    .q small{display:block;color:var(--muted);margin-bottom:10px}
+    label{
+      display:block;
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:11px 12px;
+      margin:8px 0;
+      cursor:pointer;
+      line-height:1.35;
+      background:#fff;
+    }
+    label:hover{background:#f8fbff}
+    input[type="radio"], input[type="checkbox"]{margin-right:8px}
+    select, input[type="text"]{
+      width:100%;
+      padding:11px 12px;
+      border:1px solid var(--border);
+      border-radius:10px;
+      font-size:16px;
+      background:#fff;
+    }
+    .diagram{
+      display:flex;
+      justify-content:center;
+      margin:10px 0 14px;
+      overflow-x:auto;
+    }
+    .actions{
+      position:sticky;
+      bottom:0;
+      padding:14px 0 6px;
+      background:linear-gradient(180deg,rgba(244,247,251,0),rgba(244,247,251,.95) 35%);
+    }
+    button{
+      width:100%;
+      border:none;
+      border-radius:14px;
+      padding:15px 18px;
+      font-size:17px;
+      font-weight:800;
+      cursor:pointer;
+      background:var(--primary);
+      color:#fff;
+      box-shadow:0 8px 20px rgba(37,99,235,.25);
+    }
+    button:hover{background:var(--primary-dark)}
+    #resultado{display:none}
+    .score{
+      font-size:34px;
+      font-weight:900;
+      margin:6px 0 4px;
+    }
+    .result-card{
+      border-radius:14px;
+      padding:14px;
+      margin:10px 0;
+      border:1px solid var(--border);
+      background:#fff;
+    }
+    .result-card.ok{border-left:6px solid var(--ok)}
+    .result-card.bad{border-left:6px solid var(--bad)}
+    .result-card p{margin:6px 0;line-height:1.4}
+    .oktxt{color:var(--ok);font-weight:800}
+    .badtxt{color:var(--bad);font-weight:800}
+    .diagnostico{
+      background:#fff7ed;
+      border:1px solid #fed7aa;
+      border-radius:14px;
+      padding:16px;
+      margin:14px 0;
+    }
+    .toplink{
+      display:inline-block;
+      margin-top:10px;
+      color:var(--primary);
+      text-decoration:none;
+      font-weight:700;
+    }
+    footer{color:var(--muted);font-size:13px;text-align:center;padding:20px 0 40px}
+    @media(max-width:600px){
+      h1{font-size:24px}
+      .wrap{padding:12px}
+      .q,.hero{padding:16px}
+      .score{font-size:29px}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Quiz de Biologia — Citologia</h1>
+    <p class="subtitle">1º ano do Ensino Médio • Membrana plasmática, pinocitose, fagocitose, complexo de Golgi, lisossomos e mitocôndrias.</p>
+    <span class="badge">25 questões • correção automática</span>
+  </div>
+
+  <form id="quiz">
+
+    <div class="q" data-topic="Membrana plasmática">
+      <h3>1. A principal função da membrana plasmática é:</h3>
+      <label><input type="radio" name="q1" value="a"> Produzir energia para a célula.</label>
+      <label><input type="radio" name="q1" value="b"> Controlar a entrada e a saída de substâncias.</label>
+      <label><input type="radio" name="q1" value="c"> Produzir proteínas.</label>
+      <label><input type="radio" name="q1" value="d"> Armazenar o DNA.</label>
+    </div>
+
+    <div class="q" data-topic="Membrana plasmática">
+      <h3>2. A membrana plasmática é formada principalmente por:</h3>
+      <label><input type="radio" name="q2" value="a"> Fosfolipídios e proteínas.</label>
+      <label><input type="radio" name="q2" value="b"> DNA e RNA.</label>
+      <label><input type="radio" name="q2" value="c"> Celulose e glicogênio.</label>
+      <label><input type="radio" name="q2" value="d"> Água e sais minerais apenas.</label>
+    </div>
+
+    <div class="q" data-topic="Membrana plasmática">
+      <h3>3. Verdadeiro ou falso: a membrana plasmática apresenta permeabilidade seletiva.</h3>
+      <label><input type="radio" name="q3" value="v"> Verdadeiro</label>
+      <label><input type="radio" name="q3" value="f"> Falso</label>
+    </div>
+
+    <div class="q" data-topic="Membrana plasmática">
+      <h3>4. O modelo que descreve a membrana plasmática como uma bicamada lipídica com proteínas móveis é chamado de:</h3>
+      <select name="q4">
+        <option value="">Selecione</option>
+        <option value="a">Modelo mosaico fluido</option>
+        <option value="b">Modelo nuclear</option>
+        <option value="c">Modelo mitocondrial</option>
+        <option value="d">Modelo lisossômico</option>
+      </select>
+    </div>
+
+    <div class="q" data-topic="Membrana plasmática">
+      <h3>5. Observe o esquema simplificado da membrana. A região dupla formada pelos círculos e caudas representa principalmente:</h3>
+      <div class="diagram">
+        <svg width="330" height="130" viewBox="0 0 330 130" aria-label="Esquema simplificado de bicamada fosfolipídica">
+          <rect x="0" y="0" width="330" height="130" rx="16" fill="#f8fafc"/>
+          <g fill="#60a5fa" stroke="#1d4ed8">
+            <circle cx="35" cy="40" r="10"/><circle cx="75" cy="40" r="10"/><circle cx="115" cy="40" r="10"/><circle cx="155" cy="40" r="10"/><circle cx="195" cy="40" r="10"/><circle cx="235" cy="40" r="10"/><circle cx="275" cy="40" r="10"/>
+            <circle cx="35" cy="90" r="10"/><circle cx="75" cy="90" r="10"/><circle cx="115" cy="90" r="10"/><circle cx="155" cy="90" r="10"/><circle cx="195" cy="90" r="10"/><circle cx="235" cy="90" r="10"/><circle cx="275" cy="90" r="10"/>
+          </g>
+          <g stroke="#64748b" stroke-width="3">
+            <line x1="35" y1="50" x2="35" y2="65"/><line x1="39" y1="50" x2="39" y2="65"/>
+            <line x1="75" y1="50" x2="75" y2="65"/><line x1="79" y1="50" x2="79" y2="65"/>
+            <line x1="115" y1="50" x2="115" y2="65"/><line x1="119" y1="50" x2="119" y2="65"/>
+            <line x1="155" y1="50" x2="155" y2="65"/><line x1="159" y1="50" x2="159" y2="65"/>
+            <line x1="195" y1="50" x2="195" y2="65"/><line x1="199" y1="50" x2="199" y2="65"/>
+            <line x1="235" y1="50" x2="235" y2="65"/><line x1="239" y1="50" x2="239" y2="65"/>
+            <line x1="275" y1="50" x2="275" y2="65"/><line x1="279" y1="50" x2="279" y2="65"/>
+            <line x1="35" y1="80" x2="35" y2="65"/><line x1="39" y1="80" x2="39" y2="65"/>
+            <line x1="75" y1="80" x2="75" y2="65"/><line x1="79" y1="80" x2="79" y2="65"/>
+            <line x1="115" y1="80" x2="115" y2="65"/><line x1="119" y1="80" x2="119" y2="65"/>
+            <line x1="155" y1="80" x2="155" y2="65"/><line x1="159" y1="80" x2="159" y2="65"/>
+            <line x1="195" y1="80" x2="195" y2="65"/><line x1="199" y1="80" x2="199" y2="65"/>
+            <line x1="235" y1="80" x2="235" y2="65"/><line x1="239" y1="80" x2="239" y2="65"/>
+            <line x1="275" y1="80" x2="275" y2="65"/><line x1="279" y1="80" x2="279" y2="65"/>
+          </g>
+        </svg>
+      </div>
+      <label><input type="radio" name="q5" value="a"> Uma bicamada de fosfolipídios.</label>
+      <label><input type="radio" name="q5" value="b"> Uma parede de celulose.</label>
+      <label><input type="radio" name="q5" value="c"> Uma molécula de DNA.</label>
+      <label><input type="radio" name="q5" value="d"> Um conjunto de ribossomos.</label>
+    </div>
+
+    <div class="q" data-topic="Pinocitose e fagocitose">
+      <h3>6. A fagocitose é um processo em que a célula:</h3>
+      <label><input type="radio" name="q6" value="a"> Engloba partículas grandes, como bactérias.</label>
+      <label><input type="radio" name="q6" value="b"> Produz ATP.</label>
+      <label><input type="radio" name="q6" value="c"> Libera hormônios.</label>
+      <label><input type="radio" name="q6" value="d"> Duplica seu DNA.</label>
+    </div>
+
+    <div class="q" data-topic="Pinocitose e fagocitose">
+      <h3>7. A pinocitose está relacionada principalmente à entrada de:</h3>
+      <label><input type="radio" name="q7" value="a"> Líquidos e substâncias dissolvidas.</label>
+      <label><input type="radio" name="q7" value="b"> Cromossomos.</label>
+      <label><input type="radio" name="q7" value="c"> Oxigênio apenas.</label>
+      <label><input type="radio" name="q7" value="d"> Proteínas produzidas no núcleo.</label>
+    </div>
+
+    <div class="q" data-topic="Pinocitose e fagocitose">
+      <h3>8. Complete: fagocitose e pinocitose são tipos de __________.</h3>
+      <select name="q8">
+        <option value="">Selecione</option>
+        <option value="a">Endocitose</option>
+        <option value="b">Respiração celular</option>
+        <option value="c">Exocitose</option>
+        <option value="d">Fotossíntese</option>
+      </select>
+    </div>
+
+    <div class="q" data-topic="Pinocitose e fagocitose">
+      <h3>9. Verdadeiro ou falso: na fagocitose, a membrana plasmática envolve a partícula e forma uma vesícula.</h3>
+      <label><input type="radio" name="q9" value="v"> Verdadeiro</label>
+      <label><input type="radio" name="q9" value="f"> Falso</label>
+    </div>
+
+    <div class="q" data-topic="Pinocitose e fagocitose">
+      <h3>10. Um glóbulo branco envolvendo uma bactéria está realizando:</h3>
+      <label><input type="radio" name="q10" value="a"> Fagocitose.</label>
+      <label><input type="radio" name="q10" value="b"> Pinocitose.</label>
+      <label><input type="radio" name="q10" value="c"> Fotossíntese.</label>
+      <label><input type="radio" name="q10" value="d"> Osmose.</label>
+    </div>
+
+    <div class="q" data-topic="Complexo de Golgi">
+      <h3>11. A principal função do complexo de Golgi é:</h3>
+      <label><input type="radio" name="q11" value="a"> Modificar, empacotar e distribuir substâncias.</label>
+      <label><input type="radio" name="q11" value="b"> Produzir ATP.</label>
+      <label><input type="radio" name="q11" value="c"> Controlar diretamente o DNA.</label>
+      <label><input type="radio" name="q11" value="d"> Realizar fotossíntese.</label>
+    </div>
+
+    <div class="q" data-topic="Complexo de Golgi">
+      <h3>12. O complexo de Golgi é formado por:</h3>
+      <div class="diagram">
+        <svg width="300" height="150" viewBox="0 0 300 150" aria-label="Esquema do complexo de Golgi">
+          <rect x="0" y="0" width="300" height="150" rx="16" fill="#f8fafc"/>
+          <path d="M70 45 C120 20,180 20,230 45" fill="none" stroke="#8b5cf6" stroke-width="10" stroke-linecap="round"/>
+          <path d="M62 65 C120 40,180 40,238 65" fill="none" stroke="#7c3aed" stroke-width="10" stroke-linecap="round"/>
+          <path d="M72 85 C120 65,180 65,228 85" fill="none" stroke="#6d28d9" stroke-width="10" stroke-linecap="round"/>
+          <path d="M85 105 C125 90,175 90,215 105" fill="none" stroke="#5b21b6" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="50" cy="45" r="8" fill="#c4b5fd"/><circle cx="248" cy="95" r="8" fill="#c4b5fd"/><circle cx="245" cy="55" r="6" fill="#ddd6fe"/>
+        </svg>
+      </div>
+      <label><input type="radio" name="q12" value="a"> Sacos membranosos achatados empilhados.</label>
+      <label><input type="radio" name="q12" value="b"> Filamentos de DNA.</label>
+      <label><input type="radio" name="q12" value="c"> Microtúbulos apenas.</label>
+      <label><input type="radio" name="q12" value="d"> Parede de celulose.</label>
+    </div>
+
+    <div class="q" data-topic="Complexo de Golgi">
+      <h3>13. Verdadeiro ou falso: o complexo de Golgi pode participar da formação de lisossomos.</h3>
+      <label><input type="radio" name="q13" value="v"> Verdadeiro</label>
+      <label><input type="radio" name="q13" value="f"> Falso</label>
+    </div>
+
+    <div class="q" data-topic="Complexo de Golgi">
+      <h3>14. Uma proteína produzida pela célula e destinada à secreção costuma passar pelo:</h3>
+      <label><input type="radio" name="q14" value="a"> Complexo de Golgi, antes de ser liberada.</label>
+      <label><input type="radio" name="q14" value="b"> Lisossomo, para ser destruída.</label>
+      <label><input type="radio" name="q14" value="c"> Centríolo, para ganhar energia.</label>
+      <label><input type="radio" name="q14" value="d"> Núcleo, para virar DNA.</label>
+    </div>
+
+    <div class="q" data-topic="Lisossomos">
+      <h3>15. Os lisossomos possuem enzimas responsáveis principalmente por:</h3>
+      <label><input type="radio" name="q15" value="a"> Digestão intracelular.</label>
+      <label><input type="radio" name="q15" value="b"> Produção de ATP.</label>
+      <label><input type="radio" name="q15" value="c"> Produção de DNA.</label>
+      <label><input type="radio" name="q15" value="d"> Fotossíntese.</label>
+    </div>
+
+    <div class="q" data-topic="Lisossomos">
+      <h3>16. Quando uma célula digere partes envelhecidas de si mesma com auxílio dos lisossomos, ocorre:</h3>
+      <select name="q16">
+        <option value="">Selecione</option>
+        <option value="a">Autofagia</option>
+        <option value="b">Mitose</option>
+        <option value="c">Difusão</option>
+        <option value="d">Osmose</option>
+      </select>
+    </div>
+
+    <div class="q" data-topic="Lisossomos">
+      <h3>17. Verdadeiro ou falso: os lisossomos participam da digestão de partículas fagocitadas.</h3>
+      <label><input type="radio" name="q17" value="v"> Verdadeiro</label>
+      <label><input type="radio" name="q17" value="f"> Falso</label>
+    </div>
+
+    <div class="q" data-topic="Lisossomos">
+      <h3>18. Se uma célula englobou uma bactéria por fagocitose, qual organela ajuda a digeri-la?</h3>
+      <label><input type="radio" name="q18" value="a"> Lisossomo.</label>
+      <label><input type="radio" name="q18" value="b"> Centríolo.</label>
+      <label><input type="radio" name="q18" value="c"> Nucléolo.</label>
+      <label><input type="radio" name="q18" value="d"> Ribossomo.</label>
+    </div>
+
+    <div class="q" data-topic="Mitocôndrias">
+      <h3>19. A principal função das mitocôndrias é:</h3>
+      <label><input type="radio" name="q19" value="a"> Produzir ATP por meio da respiração celular.</label>
+      <label><input type="radio" name="q19" value="b"> Armazenar água.</label>
+      <label><input type="radio" name="q19" value="c"> Produzir enzimas digestivas lisossômicas.</label>
+      <label><input type="radio" name="q19" value="d"> Fazer fagocitose.</label>
+    </div>
+
+    <div class="q" data-topic="Mitocôndrias">
+      <h3>20. Observe o esquema da mitocôndria. As dobras internas da membrana são chamadas de:</h3>
+      <div class="diagram">
+        <svg width="300" height="150" viewBox="0 0 300 150" aria-label="Esquema da mitocôndria">
+          <rect width="300" height="150" rx="16" fill="#f8fafc"/>
+          <ellipse cx="150" cy="75" rx="105" ry="48" fill="#fde68a" stroke="#b45309" stroke-width="4"/>
+          <path d="M78 78 C95 40,115 110,135 65 S175 105,195 60 S225 95,238 68" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <label><input type="radio" name="q20" value="a"> Cristas mitocondriais.</label>
+      <label><input type="radio" name="q20" value="b"> Cisternas.</label>
+      <label><input type="radio" name="q20" value="c"> Tilacoides.</label>
+      <label><input type="radio" name="q20" value="d"> Vacúolos.</label>
+    </div>
+
+    <div class="q" data-topic="Mitocôndrias">
+      <h3>21. Verdadeiro ou falso: células que gastam muita energia costumam apresentar muitas mitocôndrias.</h3>
+      <label><input type="radio" name="q21" value="v"> Verdadeiro</label>
+      <label><input type="radio" name="q21" value="f"> Falso</label>
+    </div>
+
+    <div class="q" data-topic="Mitocôndrias">
+      <h3>22. O ATP pode ser definido, de forma simplificada, como:</h3>
+      <label><input type="radio" name="q22" value="a"> Uma molécula usada pela célula como fonte imediata de energia.</label>
+      <label><input type="radio" name="q22" value="b"> Uma enzima digestiva.</label>
+      <label><input type="radio" name="q22" value="c"> Uma parte da membrana plasmática.</label>
+      <label><input type="radio" name="q22" value="d"> Uma organela.</label>
+    </div>
+
+    <div class="q" data-topic="Integração dos conteúdos">
+      <h3>23. Assinale a sequência correta: organela que empacota substâncias → organela que realiza digestão intracelular → organela que produz ATP.</h3>
+      <label><input type="radio" name="q23" value="a"> Golgi → Lisossomo → Mitocôndria.</label>
+      <label><input type="radio" name="q23" value="b"> Mitocôndria → Golgi → Lisossomo.</label>
+      <label><input type="radio" name="q23" value="c"> Lisossomo → Mitocôndria → Golgi.</label>
+      <label><input type="radio" name="q23" value="d"> Núcleo → Golgi → Ribossomo.</label>
+    </div>
+
+    <div class="q" data-topic="Integração dos conteúdos">
+      <h3>24. Uma célula englobou uma partícula sólida grande e, depois, digeriu esse material. Os processos/estruturas envolvidos são, respectivamente:</h3>
+      <label><input type="radio" name="q24" value="a"> Fagocitose e lisossomos.</label>
+      <label><input type="radio" name="q24" value="b"> Pinocitose e mitocôndrias.</label>
+      <label><input type="radio" name="q24" value="c"> Osmose e complexo de Golgi.</label>
+      <label><input type="radio" name="q24" value="d"> Respiração celular e núcleo.</label>
+    </div>
+
+    <div class="q" data-topic="Integração dos conteúdos">
+      <h3>25. Qual alternativa relaciona corretamente estrutura e função?</h3>
+      <label><input type="radio" name="q25" value="a"> Membrana plasmática — controla trocas com o meio.</label>
+      <label><input type="radio" name="q25" value="b"> Lisossomo — produz ATP.</label>
+      <label><input type="radio" name="q25" value="c"> Mitocôndria — realiza fagocitose.</label>
+      <label><input type="radio" name="q25" value="d"> Golgi — armazena o DNA celular.</label>
+    </div>
+
+    <div class="actions">
+      <button type="button" onclick="finalizar()">FINALIZAR SIMULADO</button>
+    </div>
+  </form>
+
+  <section id="resultado" class="hero">
+    <h2>Resultado</h2>
+    <div id="nota" class="score"></div>
+    <p id="mensagem"></p>
+    <div id="diagnostico" class="diagnostico"></div>
+    <div id="detalhes"></div>
+    <button type="button" onclick="refazer()">REFAZER SIMULADO</button>
+    <a href="#top" class="toplink" onclick="window.scrollTo({top:0,behavior:'smooth'})">Voltar ao início</a>
+  </section>
+
+  <footer>Material de revisão escolar — Citologia • 1º ano do Ensino Médio</footer>
+</div>
+
+<script>
+const respostas = {
+  q1:["b","A membrana plasmática controla a entrada e a saída de substâncias."],
+  q2:["a","A membrana é composta principalmente por uma bicamada de fosfolipídios com proteínas associadas."],
+  q3:["v","Ela possui permeabilidade seletiva, isto é, permite a passagem de algumas substâncias e restringe outras."],
+  q4:["a","O modelo mosaico fluido descreve lipídios e proteínas com mobilidade na membrana."],
+  q5:["a","O esquema representa a bicamada de fosfolipídios, base estrutural da membrana."],
+  q6:["a","Fagocitose é o englobamento de partículas grandes ou sólidas, como microrganismos."],
+  q7:["a","Pinocitose envolve a entrada de líquidos e substâncias dissolvidas em pequenas vesículas."],
+  q8:["a","Fagocitose e pinocitose são formas de endocitose, pois trazem material para dentro da célula."],
+  q9:["v","Na fagocitose, a membrana envolve a partícula e forma uma vesícula no citoplasma."],
+  q10:["a","Glóbulos brancos podem fagocitar bactérias como mecanismo de defesa."],
+  q11:["a","O complexo de Golgi modifica, empacota e direciona substâncias produzidas pela célula."],
+  q12:["a","O Golgi é formado por sacos membranosos achatados, chamados cisternas."],
+  q13:["v","O complexo de Golgi participa da formação de lisossomos."],
+  q14:["a","Proteínas destinadas à secreção costumam ser modificadas e empacotadas pelo Golgi."],
+  q15:["a","Lisossomos possuem enzimas que realizam digestão intracelular."],
+  q16:["a","Autofagia é a digestão de partes desgastadas da própria célula."],
+  q17:["v","Os lisossomos podem se fundir a vesículas contendo partículas fagocitadas e digeri-las."],
+  q18:["a","O lisossomo fornece enzimas digestivas para degradar a bactéria englobada."],
+  q19:["a","Mitocôndrias produzem grande parte do ATP durante a respiração celular."],
+  q20:["a","As dobras da membrana interna das mitocôndrias são chamadas cristas mitocondriais."],
+  q21:["v","Quanto maior a demanda energética, maior tende a ser a quantidade de mitocôndrias na célula."],
+  q22:["a","ATP é a principal molécula usada como fonte imediata de energia celular."],
+  q23:["a","Golgi empacota, lisossomos digerem e mitocôndrias produzem ATP."],
+  q24:["a","A entrada de uma partícula sólida grande ocorre por fagocitose e a digestão pode envolver lisossomos."],
+  q25:["a","A membrana plasmática regula as trocas de substâncias entre a célula e o meio."]
+};
+
+function respostaUsuario(name){
+  const el = document.querySelector(`[name="${name}"]`);
+  if(!el) return "";
+  if(el.tagName === "SELECT") return el.value;
+  const checked = document.querySelector(`[name="${name}"]:checked`);
+  return checked ? checked.value : "";
+}
+
+function textoResposta(name, value){
+  const el = document.querySelector(`[name="${name}"]`);
+  if(!el || !value) return "Não respondida";
+  if(el.tagName === "SELECT"){
+    const opt = [...el.options].find(o => o.value === value);
+    return opt ? opt.textContent : value;
+  }
+  const checked = [...document.querySelectorAll(`[name="${name}"]`)].find(x => x.value === value);
+  if(!checked) return value;
+  return checked.parentElement.textContent.trim();
+}
+
+function finalizar(){
+  let acertos = 0;
+  let naoRespondidas = 0;
+  const errosTopico = {};
+  let html = "";
+
+  for(let i=1;i<=25;i++){
+    const nome = "q"+i;
+    const user = respostaUsuario(nome);
+    const correta = respostas[nome][0];
+    const explicacao = respostas[nome][1];
+    const card = document.querySelector(`[name="${nome}"]`).closest(".q");
+    const topico = card.dataset.topic || "Outros";
+    const pergunta = card.querySelector("h3").textContent;
+
+    if(!user) naoRespondidas++;
+
+    const acertou = user === correta;
+    if(acertou) acertos++;
+    else errosTopico[topico] = (errosTopico[topico] || 0) + 1;
+
+    html += `<div class="result-card ${acertou ? "ok" : "bad"}">
+      <p><strong>${pergunta}</strong></p>
+      <p class="${acertou ? "oktxt" : "badtxt"}">${acertou ? "✓ ACERTOU" : "✗ ERROU"}</p>
+      <p><strong>Sua resposta:</strong> ${textoResposta(nome,user)}</p>
+      ${acertou ? "" : `<p><strong>Resposta correta:</strong> ${textoResposta(nome,correta)}</p>`}
+      <p><strong>Explicação:</strong> ${explicacao}</p>
+    </div>`;
+  }
+
+  const pct = Math.round(acertos/25*100);
+  document.getElementById("nota").textContent = `${acertos}/25 — ${pct}%`;
+
+  let msg = "";
+  if(pct >= 90) msg = "Excelente desempenho. Você demonstrou domínio dos principais conceitos.";
+  else if(pct >= 75) msg = "Muito bom. Revise apenas os pontos em que houve erro.";
+  else if(pct >= 60) msg = "Bom começo. Vale revisar os tópicos indicados abaixo antes da prova.";
+  else msg = "É importante revisar os conteúdos com mais erros e depois refazer o simulado.";
+  if(naoRespondidas) msg += ` Você deixou ${naoRespondidas} questão(ões) sem resposta.`;
+  document.getElementById("mensagem").textContent = msg;
+
+  const ranking = Object.entries(errosTopico).sort((a,b)=>b[1]-a[1]);
+  let diag = "<strong>Diagnóstico de revisão:</strong><br>";
+  if(ranking.length === 0){
+    diag += "Você acertou tudo. Faça apenas uma revisão rápida dos conceitos antes da prova.";
+  } else {
+    const principais = ranking.slice(0,3);
+    diag += "Priorize: " + principais.map(([t,n]) => `${t} (${n} erro${n>1?"s":""})`).join(", ") + ".";
+  }
+  document.getElementById("diagnostico").innerHTML = diag;
+  document.getElementById("detalhes").innerHTML = html;
+  document.getElementById("quiz").style.display = "none";
+  document.getElementById("resultado").style.display = "block";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function refazer(){
+  document.getElementById("quiz").reset();
+  document.getElementById("quiz").style.display = "block";
+  document.getElementById("resultado").style.display = "none";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
